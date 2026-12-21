@@ -10,6 +10,21 @@ quanto você já gastou, ele responde uma pergunta só:
 
 > **Quanto posso gastar hoje** sem comprometer minhas contas e metas até a próxima renda cair?
 
+![Primeiro passo do Pila com o período do ciclo e os dias de margem.](docs/interface.jpg)
+
+## Um ciclo de dez dias
+
+[Experimentar o Pila](https://pila-six.vercel.app)
+
+Imagine R$ 300 no banco, R$ 90 de contas pendentes e R$ 60 para transporte. Sobram R$ 150 livres.
+
+| Cenário | Dias até o fim do ciclo | Teto diário |
+| --- | --- | --- |
+| Renda na data prevista | 10 | R$ 15,00 |
+| Dois dias de margem, mesmas despesas | 12 | R$ 12,50 |
+
+O [cadastro do ciclo](src/telas/NovoCiclo.tsx) coloca a margem ao lado das datas. O [motor de cálculo](src/engine/teto.ts) trabalha em centavos e arredonda o teto para baixo. Se o saldo livre ficar negativo, o teto fica em zero e o déficit aparece no modo aperto.
+
 ## Como funciona
 
 - **Teto diário dinâmico:** o saldo livre, menos as contas fixas, o transporte dos dias de aula
